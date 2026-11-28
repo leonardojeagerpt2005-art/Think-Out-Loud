@@ -2,7 +2,25 @@
 
 ## Base implementada
 
-TOL-001 dejó un monolito Next.js App Router con TypeScript estricto, Tailwind, ESLint y lockfile de npm. `src/app/` contiene la ruta estática, layout y estilos. `src/features/landing/` contiene los datos de las cinco habilidades. Es el alcance verificado de la aplicación actual.
+TOL-001 estableció Next.js App Router, TypeScript estricto, Tailwind y ESLint. TOL-006 aplica la estructura por funcionalidad a la portada. `src/app/page.tsx` compone la ruta estática con `LandingPage`. `src/features/landing/` contiene la vista y los datos de las cinco habilidades.
+
+## Responsabilidades y dependencias
+
+| Módulo | Responsabilidad |
+|---|---|
+| `app` | Rutas, layouts, estilos globales y composición. Los futuros route handlers adaptan peticiones al dominio. |
+| `features` | Interfaz y reglas de cada funcionalidad. La UI usa datos o resultados de su dominio, sin acceder directamente a proveedores. |
+| `shared` | UI, tipos y utilidades reutilizables independientes de funcionalidades y de infraestructura. |
+| `server` | Servicios, acceso a datos y operaciones exclusivas del servidor. |
+| `lib` | Utilidades y adaptadores de infraestructura sin lógica de negocio. Los clientes con credenciales se usan desde el servidor. |
+
+La dirección parte de `app` hacia `features`, y ambas capas pueden usar `shared`. La composición del lado servidor puede invocar `server`, que puede usar adaptadores de `lib` y contratos reutilizables. Las capas inferiores no importan rutas ni vistas. Evita dependencias cruzadas entre funcionalidades y ciclos, incluidas las importaciones transitivas. `shared`, `server` y `lib` se crearán cuando exista su primer uso real.
+
+## Convenciones de código e importaciones
+
+- Usa nombres técnicos en inglés, archivos en kebab-case, componentes en PascalCase y variables y funciones en camelCase. Mantén los nombres que requiere App Router, como `page.tsx` y `layout.tsx`.
+- Usa importaciones relativas dentro de cada funcionalidad y el alias `@/*` → `src/*` entre módulos. Importa los símbolos directamente de su archivo.
+- Mantén Server Components por defecto. Usa `"use client"` en el componente interactivo más pequeño que necesite estado, eventos o APIs del navegador. Su árbol de importaciones debe ser compatible con el cliente. Pasa datos serializables desde el servidor y declara los módulos con secretos o acceso a datos como exclusivos del servidor al introducirlos.
 
 ## Entornos
 
@@ -46,5 +64,7 @@ Mantener códigos HTTP adecuados y validar payload; no retornar stack ni secreto
 ## Decisiones arquitectónicas
 
 - [ADR-001 — Decisiones iniciales](decisions/ADR-001-initial-architecture.md). La base local se verificó en TOL-001. Las opciones de proveedores siguen pendientes.
+
+- [ADR-002 — Límites de la arquitectura modular](decisions/ADR-002-modular-architecture.md). Documenta la separación aplicada en TOL-006.
 
 Para una decisión significativa, crea `docs/decisions/ADR-NNN-slug.md` con fecha, estado (*Proposed*, *Accepted* o *Superseded*), contexto, alternativas, decisión, consecuencias y evidencia. Enlaza el ticket y el ADR reemplazado cuando corresponda. Agrega la referencia a este índice y registra el avance en [progreso](progress.md).

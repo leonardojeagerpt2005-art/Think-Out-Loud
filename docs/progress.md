@@ -53,3 +53,17 @@ Fecha / ticket / estado / archivos / comandos y resultados / criterios comprobad
 - Verificación documental: 12 documentos revisados, 53 referencias internas con destinos y anclas válidos, 43 requisitos únicos con trazabilidad y 29 tickets reconocidos. Los 14 criterios de ambos tickets están registrados en el sprint. La revisión de los 12 archivos del diff y el escaneo de patrones comunes de credenciales no hallaron credenciales. `git diff --check` pasó y el diff contiene exclusivamente Markdown.
 - Las nueve referencias externas de presupuesto devolvieron código 56 de curl sin respuesta HTTP desde Codex Cloud. Se conserva su verificación pendiente para TOL-012. No se ejecutaron pruebas de aplicación para TOL-005 porque el cambio es documental.
 - El commit documental `1195aa6` se publicó en la rama autorizada. `gh pr create` hacia `develop` recibió `Forbidden` de la API GraphQL. La creación del PR queda pendiente mediante la [comparación en GitHub](https://github.com/leonardojeagerpt2005-art/Think-Out-Loud/compare/develop...docs/TOL-005-documentation-scrum?expand=1).
+
+## 2026-11-28 — Cierre de TOL-005
+
+- Aprobación humana confirmada. El [PR #1](https://github.com/leonardojeagerpt2005-art/Think-Out-Loud/pull/1) se integró manualmente hacia `develop` en `ac79fab`. El commit remoto incluye `33ac65c` en su historial y su árbol coincide con el de la entrega revisada.
+- Se registra `Done` en el Product Backlog. Las evidencias documentales quedaron en la entrada anterior de TOL-005.
+
+## 2026-11-28 — TOL-006 · Code Review
+
+- Rama autorizada desde `origin/develop` en `ac79fab`. La ruta compone la vista de `features/landing` mediante `@/*`. Se documentaron las responsabilidades futuras de `shared`, `server` y `lib` sin crear carpetas vacías. El ADR-002 queda pendiente de revisión.
+- `npm ci`, `npm run lint`, `npm run typecheck`, `npm run build` y `git diff --check` pasaron. `npm audit` devolvió cero vulnerabilidades antes y después. npm mantiene el aviso conocido de ESLint 9.39.5. El manifiesto y el lockfile conservan su contenido.
+- La portada compilada devolvió HTTP 200 antes y después. Chromium comprobó las cinco habilidades, Tab y Enter con foco en el encabezado de destino y el diseño sin desbordamiento a 320, 768 y 1280 px. El HTML de `main` y las tres capturas coincidieron byte a byte. La prueba local usó el perfil temporal y la configuración de Chromium descritos en DEBT-003. La cobertura se limita a ese navegador y esos tamaños.
+- TypeScript resolvió las importaciones locales y el alias. El grafo no tiene ciclos ni fronteras cliente en la portada. Se revisaron el diff y los patrones de credenciales. El refactor conserva el coste de 0 COP.
+- La revisión del diff preparado detectó espacios finales de Markdown en el ADR. Se cambiaron esos metadatos a una lista y la comprobación pasó al repetirla.
+- El commit `6b1bc7f` se publicó en la rama autorizada. La API GraphQL devolvió `Forbidden` al intentar abrir el PR hacia `develop`. Queda disponible la [comparación en GitHub](https://github.com/leonardojeagerpt2005-art/Think-Out-Loud/compare/develop...feature/TOL-006-modular-architecture?expand=1).

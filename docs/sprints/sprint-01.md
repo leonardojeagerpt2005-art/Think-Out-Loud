@@ -36,4 +36,14 @@ Como desarrollador, quiero una base local reproducible para implementar el produ
 - [x] Registrar el cierre aprobado de TOL-001, riesgos y deuda técnica.
 - [x] Validar referencias, coherencia, alcance documental y credenciales. Registrar resultados en [progreso](../progress.md).
 
+## TOL-006 — Arquitectura modular mínima
+
+Como desarrollador, quiero separar la composición de rutas de la interfaz de cada funcionalidad para ampliar el monolito con límites claros.
+
+- [x] Aplicar la estructura por funcionalidades y documentar las responsabilidades de `app`, `features`, `shared`, `server` y `lib`.
+- [x] Configurar el alias y revisar que las importaciones no formen ciclos ni crucen límites cliente-servidor.
+- [x] Conservar la portada, su contenido, sus estilos, su respuesta HTTP y la navegación por teclado.
+- [x] Verificar instalación, lint, tipos, build, auditoría y diff. Confirmar dependencias y coste de 0 COP.
+- [x] Registrar evidencias y limitaciones, con [estado en el Product Backlog](../backlog.md).
+
 Las actividades de Planning, Review y Retro se rigen por [Scrum individual](../scrum.md).
