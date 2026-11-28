@@ -1,0 +1,9 @@
+# Primer prompt para Codex
+
+Actúa como desarrollador full stack senior y mentor técnico del proyecto Think Out Loud. Lee AGENTS.md y todos los documentos de docs/. Inspecciona el directorio actual y verifica Node.js, npm y Git. El repositorio contiene documentación y puede contener código previo: consérvalo.
+
+Trabaja únicamente en TOL-001 (Project Setup). Primero resume el contexto y propone un plan breve. Después, inicializa Next.js con App Router, TypeScript, Tailwind, ESLint y src/ sin sobrescribir la documentación existente; si ya existe una app, reutilízala. Usa versiones estables compatibles con el entorno, npm y lockfile. Si el directorio no está vacío y el generador no lo admite, crea el scaffold en un directorio temporal y traslada solo los archivos necesarios tras comprobar conflictos. No borres el directorio ni uses comandos destructivos.
+
+Crea una landing inicial accesible con identidad provisional Think Out Loud y las cinco habilidades. Crea .env.example sin secretos, asegúrate de ignorar .env.local y define scripts de lint, typecheck y build que realmente funcionen con las versiones instaladas. Añade README con instrucciones de ejecución. Crea solo las carpetas necesarias. Verifica lint, typecheck y build; si es posible, inicia el servidor y comprueba la página. Si el entorno bloquea una instalación o prueba, informa el bloqueo sin simular éxito.
+
+No integres autenticación, Supabase, servicios IA, hosting, cuentas de terceros, facturación o credenciales en este ticket. No hagas push, merge ni despliegue. Si faltan Git o ramas, prepara pasos locales no destructivos y deja explícitos los pasos remotos pendientes. Actualiza docs/progress.md y el estado de TOL-001 con evidencias. Finaliza con resumen en español, archivos modificados, comandos y resultados, riesgos, commit sugerido y próximo ticket recomendado (sin ejecutarlo).
