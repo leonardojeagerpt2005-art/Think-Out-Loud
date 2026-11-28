@@ -4,7 +4,7 @@
 
 | Ticket | Tarea | Sprint propuesto | SP tentativos | Estado |
 |---|---|---|---|---|
-| TOL-001 | Project setup local | 1 | 3 | To Do |
+| TOL-001 | Project setup local | 1 | 3 | Code Review |
 | TOL-005 | Documentación y Scrum | 1 | 2 | Code Review (borrador) |
 | TOL-006 | Arquitectura modular mínima | 1 | 2 | To Do |
 | TOL-012 | Verificar opciones gratuitas y condiciones | 1 | 2 | To Do |
