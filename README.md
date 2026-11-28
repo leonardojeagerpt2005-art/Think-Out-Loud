@@ -22,8 +22,9 @@ Abre [localhost:3000](http://localhost:3000) en el navegador.
 
 Las rutas y estilos globales están en `src/app/`. El contenido de la portada está en `src/features/landing/`.
 
-## Flujo de trabajo
+## Documentación del proyecto
 
-`main` es la rama estable, `develop` es la rama de integración y `feature/<ticket>-<slug>` identifica el trabajo de cada ticket. Los cambios remotos y las solicitudes de incorporación se realizan con autorización.
-
-Consulta [el Sprint 01](docs/sprints/sprint-01.md) y [el registro de progreso](docs/progress.md).
+- [Inicio en Codex Cloud](START-CODEX.md)
+- [Arquitectura y entornos](docs/architecture.md)
+- [Scrum y Pull Requests](docs/scrum.md)
+- [Product Backlog](docs/backlog.md), [Sprint 01](docs/sprints/sprint-01.md) e [historial de progreso](docs/progress.md)

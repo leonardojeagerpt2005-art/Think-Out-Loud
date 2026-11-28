@@ -1,11 +1,13 @@
-# Product Backlog — propuesta
+# Product Backlog
+
+Registro principal de estados. Consulta el [Sprint 01](sprints/sprint-01.md), las [reglas Scrum](scrum.md) y la [trazabilidad de requisitos](product.md#matriz-de-trazabilidad).
 
 Épicas EP-01 infraestructura, EP-02 auth, EP-03 onboarding, EP-04 dashboard, EP-05 aprendizaje, EP-06 voz, EP-07 lectura/escritura, EP-08 thinking, EP-09 IA, EP-10 gamificación, EP-11 seguridad/calidad, EP-12 despliegue.
 
 | Ticket | Tarea | Sprint propuesto | SP tentativos | Estado |
 |---|---|---|---|---|
-| TOL-001 | Project setup local | 1 | 3 | Code Review |
-| TOL-005 | Documentación y Scrum | 1 | 2 | Code Review (borrador) |
+| TOL-001 | Project setup local | 1 | 3 | Done |
+| TOL-005 | Documentación y Scrum | 1 | 2 | Code Review |
 | TOL-006 | Arquitectura modular mínima | 1 | 2 | To Do |
 | TOL-012 | Verificar opciones gratuitas y condiciones | 1 | 2 | To Do |
 | TOL-015 | Spike voz con detección/fallback | 1 | 3 | To Do |
