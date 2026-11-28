@@ -1,25 +1,24 @@
 # AGENTS.md — Think Out Loud (TOL)
 
-## Misión y restricciones
-Construir una plataforma web EdTech para aprender inglés mediante listening, speaking, reading, writing y thinking out loud. Lema: Don't just learn English. Think in English. MVP con una unidad A1 completa. Presupuesto obligatorio: 0 COP de infraestructura y APIs; no habilitar facturación, contratar servicios, comprar dominios, ni requerir APIs de pago. Los límites y términos de servicios gratuitos son hipótesis hasta verificarlos. Codex es una herramienta de desarrollo, no el tutor de producción.
+Trabaja una tarea a la vez. La misión y el alcance están en [producto](docs/product.md). Prioriza soluciones simples, mantenibles, seguras y gratuitas. Evita sobreingeniería y cambios de funcionalidad fuera del ticket. Mantén código, commits y nombres técnicos en inglés, y documentación y explicaciones en español.
 
-## Antes de cada tarea
-- Lee `docs/product.md`, `docs/architecture.md`, `docs/data-quality.md`, `docs/zero-budget.md` y el ticket aplicable en `docs/backlog.md` y `docs/sprints/sprint-01.md` (o sprint vigente). Consulta ADRs y `docs/progress.md`.
-- Inspecciona el repositorio, estado de Git y dependencias existentes. No sobrescribas trabajo previo; no borres cambios del usuario. Si hay contradicciones materiales, explica y documenta una decisión propuesta antes de implementarla.
-- Trabaja por ticket, no implementes todo el producto de golpe. Explica en español claro el plan, archivos afectados y riesgos. Código, nombres y commits en inglés.
+## Antes de trabajar en Codex Cloud
 
-## Ingeniería
-- Next.js App Router + TypeScript estricto + Tailwind; monolito modular por features. Supabase/PostgreSQL y Cloudflare son candidatos, no dependencias obligatorias para el primer incremento local.
-- Validación en límites con Zod cuando corresponda; errores tipados y estados loading/error/empty/success. Mantener UI separada de lógica de negocio y proveedores. Evitar abstracciones y dependencias innecesarias.
-- Motor determinista para ejercicios cerrados; adaptadores de voz e IA con mock y fallback guiado. No presentar transcripción como medición fiable de pronunciación. No enviar respuestas a un proveedor cuando las reglas basten. Nunca presentar simulaciones como IA real.
-- No introducir secretos en código, logs, commits o variables públicas; .env.example con valores ficticios; .env.local ignorado. Validar autenticación y autorización en servidor; RLS por propietario. Minimizar datos, no guardar voz por defecto, no registrar conversaciones privadas. Tutor educativo con límites de seguridad y privacidad apropiados para menores; verificar elegibilidad y consentimiento antes de habilitar terceros, nunca eludir condiciones de edad.
-- Priorizar accesibilidad, teclado, controles de audio, diseño responsive y mensajes de error recuperables. No usar material educativo sin permiso o licencia compatible.
+- Usa GitHub como fuente principal. Inspecciona el árbol local, las ramas remotas, las dependencias y el ticket. Protege el trabajo previo y conserva los cambios del usuario.
+- Lee [producto](docs/product.md), [arquitectura](docs/architecture.md), [datos y calidad](docs/data-quality.md), [presupuesto](docs/zero-budget.md), [backlog](docs/backlog.md), el [sprint vigente](docs/sprints/sprint-01.md), los [ADR](docs/architecture.md#decisiones-arquitectónicas) y el [progreso](docs/progress.md). Presenta un plan breve con alcance, archivos y riesgos.
+- El agente puede inspeccionar, proponer, editar y comprobar dentro del alcance autorizado. Registra los comandos y los resultados reales, incluidas advertencias, limitaciones y pruebas pendientes. Nunca inventes pruebas ni PRs. Distingue funcionalidades implementadas, propuestas y verificadas.
+- La persona responsable autoriza ramas, merges y despliegues, y aprueba el cierre de tickets. Codex es una herramienta de desarrollo. El tutor de producción tiene sus propios controles.
 
-## Flujo Scrum y Git
-- Un ticket a la vez, con criterios de aceptación comprobables. Estados: To Do / In Progress / Code Review / Done; Done solo si se verificó. Mantener `docs/progress.md` y sprint/backlog al día. Registrar decisiones significativas en ADRs.
-- main estable, develop integración, feature/<ticket>-<slug> para trabajo. No ejecutar push, merge, deploy, operaciones destructivas ni crear cuentas sin autorización explícita. No forzar Git ni modificar ramas protegidas. No inventar PRs ni resultados.
-- Commits convencionales propuestos: feat, fix, docs, test, chore, refactor.
-- Ejecuta pruebas pertinentes, lint, typecheck y build cuando estén disponibles; si no existen aún, indícalo. Revisa diff. No marques una tarea completa si falta un criterio. Informa comandos, resultados, pendientes y limitaciones; no digas que algo se probó si no ocurrió.
+## Git y Scrum
 
-## Primera tarea
-TOL-001: configuración local inicial, sin integrar servicios externos. Usa `START-CODEX.md` y `docs/sprints/sprint-01.md` para el alcance. No avanzar automáticamente a otros tickets.
+- `main` está reservada para producción. Nunca hagas push directo a `main`. `develop` es la rama de integración.
+- Toda rama nueva parte de `origin/develop` actualizada. Solicita autorización antes de crearla y explica su propósito. Los Pull Requests de tareas tienen como destino `develop`. Haz push solo a destinos autorizados y nunca fuerces un push. Solicita autorización antes de hacer merge.
+- Sigue el [flujo Scrum](docs/scrum.md). Mantén al día el [Product Backlog](docs/backlog.md) y el [historial de progreso](docs/progress.md). Reserva `Done` para tickets verificados y aprobados por una persona. Registra las decisiones arquitectónicas mediante ADR.
+
+## Ingeniería y seguridad
+
+- Usa Next.js App Router, TypeScript estricto y Tailwind. Mantén la UI, la lógica de negocio y los adaptadores separados según la [arquitectura](docs/architecture.md). Valida en los límites, maneja errores tipados y contempla estados de carga, error, vacío y éxito según el flujo.
+- Prioriza teclado, controles de audio accesibles, diseño responsive y errores recuperables. Usa contenido original o con licencia compatible.
+- Obtén feedback de reglas deterministas cuando sean suficientes. Ofrece alternativas guiadas para voz e IA. Identifica los mocks y evita presentar transcripción como evaluación de pronunciación.
+- Nunca expongas credenciales ni las guardes en código, logs, commits o variables públicas. Sigue las [reglas de datos y privacidad](docs/data-quality.md), incluido el tratamiento de menores, el consentimiento y la minimización de audio y conversaciones.
+- El presupuesto de infraestructura y APIs es de **0 COP**. No contrates servicios ni actives facturación. Antes de activar terceros, verifica condiciones, autorización y alternativas en [presupuesto cero](docs/zero-budget.md).

@@ -1,6 +1,8 @@
 # Registro de progreso
 
 ## 2026-11-28 — Handoff inicial
+
+Instantánea histórica previa a la inicialización y a la verificación del remoto.
 - Se preparó documentación de producto, arquitectura, requisitos, presupuesto cero, backlog y reglas de Codex.
 - No se ha creado código de aplicación ni ejecutado comandos de instalación, pruebas o despliegue. No hay servicios externos conectados ni repositorio remoto verificado.
 - TOL-005: borrador pendiente de revisión; TOL-001: To Do.
@@ -8,6 +10,8 @@
 - Bloqueos/riesgos pendientes: capacidad real, versión de Node, compatibilidad de voz, elegibilidad de terceros, cuotas y auth pública.
 
 ## 2026-11-28 — TOL-001 · Code Review
+
+Instantánea histórica previa a la publicación en `develop` y a la aprobación del cierre.
 
 - Base local en Next.js 16.4.6 con App Router, React 19.3.1, TypeScript estricto, Tailwind 4 y lockfile de npm. Portada en español con las cinco habilidades, organizada en `src/app/` y `src/features/landing/`. El README documenta ejecución y estrategia de ramas. La app funciona sin variables de entorno ni servicios externos, con coste de infraestructura y APIs de 0 COP.
 - Entorno comprobado: Node.js 24.22.3, npm 11.19.1 y Git 2.56.1. Se conservó la rama local existente `work`. Git ignora `.env.local` y permite versionar `.env.example`.
@@ -18,3 +22,33 @@
 
 ## Plantilla para cada tarea
 Fecha / ticket / estado / archivos / comandos y resultados / criterios comprobados / pendientes / decisiones / siguiente tarea. No registrar datos privados ni secretos.
+
+## 2026-11-28 — Cierre de TOL-001
+
+- Aprobación humana explícita para cerrar TOL-001 sobre `c2a99aa` en `develop`. Se verificaron los ocho criterios. El Product Backlog queda en `Done` en este cambio documental.
+- Se aprobó una excepción única al requisito de PR por tratarse de la inicialización y estar ya integrada en `develop`. El cierre carece de PR asociado y no requiere un PR hacia `main`.
+- Revisión final registrada. Pasaron `npm ci`, lint, typecheck, build, auditorías npm completa y de producción, y smoke de producción local con HTTP 200 tras el reintento inicial. Chromium comprobó las cinco habilidades, los anchos de 320, 768 y 1280 px, y navegación por Tab y Enter. La API de PR respondió `Forbidden`.
+
+## Registro de riesgos
+
+| ID | Riesgo | Mitigación y seguimiento |
+|---|---|---|
+| RISK-001 | Los servicios gratuitos pueden variar en cuotas, elegibilidad y condiciones. | Verificar fuentes y fallback en TOL-012 y TOL-016 antes de activar terceros. |
+| RISK-002 | La voz depende de navegador, permisos y tratamiento de audio. | Validar compatibilidad, privacidad y alternativa de texto en TOL-015 y TOL-019. |
+| RISK-003 | El onboarding y la persistencia pública requieren revisar privacidad y controles de acceso. | Verificar con datos ficticios en TOL-008, TOL-011 y TOL-027. |
+
+## Registro de deuda técnica
+
+| ID | Deuda abierta | Seguimiento |
+|---|---|---|
+| DEBT-001 | ESLint 9.39.5 está fuera de soporte. | Planificar actualización cuando exista una combinación compatible. |
+| DEBT-002 | ESLint 10 supera el rango declarado por varios plugins de Next.js. | Validar dependencias y lint en un ticket autorizado. |
+| DEBT-003 | Chromium en Codex Cloud requirió perfil temporal y `--no-sandbox` para el smoke local. Cobertura limitada a Chromium y sin suite E2E versionada. | Revisar ejecución aislada y cobertura de E2E en TOL-028. |
+| DEBT-004 | El acceso a la API de Pull Requests devolvió `Forbidden`. | Usar la comparación web de GitHub para el flujo manual cuando corresponda. |
+
+## 2026-11-28 — TOL-005 · Code Review
+
+- Inicio y rama autorizados. La actualización inicial de Git dejó `develop` solo en `FETCH_HEAD` por la configuración del remoto. Un fetch con refspec explícito actualizó `origin/develop` y la rama se creó desde `c2a99aa`.
+- Documentación consolidada sobre Scrum, agentes, entornos, arquitectura, ADR, trazabilidad, pruebas, errores, datos, presupuesto, riesgos y deuda. Los resultados de esta entrega se limitan a la revisión documental. Pendientes la revisión humana y el merge autorizado.
+- Verificación documental: 12 documentos revisados, 53 referencias internas con destinos y anclas válidos, 43 requisitos únicos con trazabilidad y 29 tickets reconocidos. Los 14 criterios de ambos tickets están registrados en el sprint. La revisión de los 12 archivos del diff y el escaneo de patrones comunes de credenciales no hallaron credenciales. `git diff --check` pasó y el diff contiene exclusivamente Markdown.
+- Las nueve referencias externas de presupuesto devolvieron código 56 de curl sin respuesta HTTP desde Codex Cloud. Se conserva su verificación pendiente para TOL-012. No se ejecutaron pruebas de aplicación para TOL-005 porque el cambio es documental.

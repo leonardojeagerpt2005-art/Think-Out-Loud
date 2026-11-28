@@ -1,9 +1,6 @@
-# Primer prompt para Codex
+# Inicio en Codex Cloud
 
-Actúa como desarrollador full stack senior y mentor técnico del proyecto Think Out Loud. Lee AGENTS.md y todos los documentos de docs/. Inspecciona el directorio actual y verifica Node.js, npm y Git. El repositorio contiene documentación y puede contener código previo: consérvalo.
-
-Trabaja únicamente en TOL-001 (Project Setup). Primero resume el contexto y propone un plan breve. Después, inicializa Next.js con App Router, TypeScript, Tailwind, ESLint y src/ sin sobrescribir la documentación existente; si ya existe una app, reutilízala. Usa versiones estables compatibles con el entorno, npm y lockfile. Si el directorio no está vacío y el generador no lo admite, crea el scaffold en un directorio temporal y traslada solo los archivos necesarios tras comprobar conflictos. No borres el directorio ni uses comandos destructivos.
-
-Crea una landing inicial accesible con identidad provisional Think Out Loud y las cinco habilidades. Crea .env.example sin secretos, asegúrate de ignorar .env.local y define scripts de lint, typecheck y build que realmente funcionen con las versiones instaladas. Añade README con instrucciones de ejecución. Crea solo las carpetas necesarias. Verifica lint, typecheck y build; si es posible, inicia el servidor y comprueba la página. Si el entorno bloquea una instalación o prueba, informa el bloqueo sin simular éxito.
-
-No integres autenticación, Supabase, servicios IA, hosting, cuentas de terceros, facturación o credenciales en este ticket. No hagas push, merge ni despliegue. Si faltan Git o ramas, prepara pasos locales no destructivos y deja explícitos los pasos remotos pendientes. Actualiza docs/progress.md y el estado de TOL-001 con evidencias. Finaliza con resumen en español, archivos modificados, comandos y resultados, riesgos, commit sugerido y próximo ticket recomendado (sin ejecutarlo).
+1. Abre el repositorio vinculado a GitHub y lee [AGENTS.md](AGENTS.md).
+2. Revisa el [Product Backlog](docs/backlog.md), el [Sprint 01](docs/sprints/sprint-01.md) y el [historial de progreso](docs/progress.md) para retomar la tarea autorizada.
+3. Confirma la rama, el estado del árbol y las herramientas según [los entornos](docs/architecture.md#entornos). Para ejecutar la aplicación, sigue el [README](README.md).
+4. Presenta el plan y sigue las autorizaciones, criterios y entregables del [flujo Scrum](docs/scrum.md).

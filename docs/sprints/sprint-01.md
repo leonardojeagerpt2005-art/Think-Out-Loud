@@ -1,11 +1,21 @@
 # Sprint 01 — Fundamentos
 Inicio propuesto: 2026-11-28; duración propuesta 7 días. Objetivo: app local navegable y verificable, documentación y riesgos iniciales claros. No comprometer todos los tickets de autenticación antes de validar capacidad y servicios.
 
-## Compromiso inicial propuesto
-TOL-001, TOL-005, TOL-006 y TOL-012. Spikes TOL-015/016 si hay capacidad. Modelo, auth y resto se replanifican según resultados, sin cambiar requisitos del MVP.
+## Sprint Backlog
+
+| Ticket | Entrega prevista |
+|---|---|
+| TOL-001 | Base local reproducible y portada inicial |
+| TOL-005 | Documentación y proceso Scrum |
+| TOL-006 | Arquitectura modular mínima |
+| TOL-012 | Validación de opciones gratuitas y condiciones |
+| TOL-015 | Estudio de voz, sujeto a capacidad |
+| TOL-016 | Estudio de Cloudflare, Next.js e IA gratuita, sujeto a capacidad |
+
+Consulta los [estados vigentes](../backlog.md). El modelo de datos y la autenticación se replanifican según los resultados del sprint.
 
 ## TOL-001 — Project Setup
-Estado: Code Review. Evidencia en [el registro de progreso](../progress.md).
+Cierre aprobado con excepción única de PR. Consulta [la aprobación y sus evidencias](../progress.md#2026-11-28--cierre-de-tol-001).
 
 Como desarrollador, quiero una base local reproducible para implementar el producto sin dependencias pagadas.
 - [x] Inspección de Node, npm, Git, archivos previos.
@@ -17,5 +27,13 @@ Como desarrollador, quiero una base local reproducible para implementar el produ
 - [x] Lint, typecheck y build ejecutados con resultados reales; smoke test local si entorno lo permite.
 - [x] Progreso y diff revisados; limitaciones y commit sugerido.
 
-## Daily / Review / Retro
-Registrar en docs/progress.md: hecho, siguiente, bloqueos, comandos y resultados. En Review mostrar incremento local y criterios. En Retro ajustar capacidad, dependencias y alcance. No desplegar automáticamente.
+## TOL-005 — Documentación y Scrum
+
+- [x] Definir reglas permanentes de agentes, ramas, PR y desarrollo individual con Ready, Done y plantillas.
+- [x] Distinguir arquitectura implementada, propuestas y entornos. Documentar el mecanismo de ADR.
+- [x] Formalizar los requisitos y vincular requisitos, tickets y comprobaciones, con estado de evidencia.
+- [x] Documentar pruebas, datos, seguridad, errores y alternativas de presupuesto cero.
+- [x] Registrar el cierre aprobado de TOL-001, riesgos y deuda técnica.
+- [x] Validar referencias, coherencia, alcance documental y credenciales. Registrar resultados en [progreso](../progress.md).
+
+Las actividades de Planning, Review y Retro se rigen por [Scrum individual](../scrum.md).
